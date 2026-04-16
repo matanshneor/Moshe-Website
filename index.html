@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>משה שניאור | רימקס טאבו נכסים – תיווך נדל"ן</title>
+  <meta name="description" content="משה שניאור – זכיין משרד תיווך רימקס טאבו נכסים. יועץ נדל&quot;ן בכיר, מוסמך למשפטים, מגשר ובורר. שדרות משה דיין 154. צרו קשר: 052-811-0611" />
+
+  <!-- ═══ Favicon ═══ -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- ═══ Open Graph ═══ -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="משה שניאור | זכיין רימקס טאבו נכסים" />
+  <meta property="og:description" content="יועץ נדל&quot;ן בכיר, מוסמך למשפטים, מגשר ובורר. שדרות משה דיין 154 | 052-811-0611" />
+  <meta property="og:url"          content="https://moshe-shneor.netlify.app/" />
+  <meta property="og:locale"      content="he_IL" />
+  <meta name="twitter:card"       content="summary" />
+
+  <!-- ═══ JSON-LD Structured Data ═══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "משה שניאור",
+    "jobTitle": "זכיין משרד תיווך",
+    "description": "זכיין ויועץ נדל\"ן בכיר, מוסמך למשפטים, מגשר ובורר. רישיון מס' 3181402.",
+    "telephone": "+972-52-811-0611",
+    "email": "sneor11@walla.com",
+    "image": "re_agent_gXN7KavTGEj_1595235363424.webp",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "רימקס טאבו נכסים",
+      "sameAs": "https://www.remax-israel.com"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "שדרות משה דיין 154",
+      "addressCountry": "IL"
+    },
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=100001158943825",
+      "https://www.instagram.com/moshe_shneor11"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────────
+       RESET & TOKENS
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:        #1a1a2e;
+      --dark-mid:    #16213e;
+      --dark-deep:   #0f3460;
+      --red:         #cc1417;
+      --red-hover:   #a50e11;
+      --gold:        #c9a84c;
+      --gold-light:  #e8c96a;
+      --light:       #f7f5f0;
+      --light-mid:   #edeae3;
+      --white:       #ffffff;
+      --gray:        #5a5a72;
+      --gray-light:  #8888a0;
+      --border:      rgba(201,168,76,.18);
+      --radius-sm:   8px;
+      --radius:      14px;
+      --radius-lg:   22px;
+      --shadow-sm:   0 2px 10px rgba(0,0,0,.07);
+      --shadow:      0 8px 32px rgba(0,0,0,.11);
+      --shadow-lg:   0 20px 60px rgba(0,0,0,.17);
+      --transition:  .22s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Assistant', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─────────────────────────────────────────────
+       STICKY HEADER
+    ───────────────────────────────────────────── */
+    .sticky-bar {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      z-index: 100;
+      background: rgba(26,26,46,.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transform: translateY(-100%);
+      transition: transform .32s cubic-bezier(.4,0,.2,1);
+    }
+
+    .sticky-bar.visible { transform: translateY(0); }
+
+    .sticky-name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .2px;
+    }
+
+    .sticky-name span { color: var(--gold); }
+
+    .sticky-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--red);
+      color: var(--white);
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sticky-call:hover { background: var(--red-hover); transform: translateY(-1px); }
+
+    /* ─────────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────────── */
+    header {
+      background: linear-gradient(160deg, var(--dark) 0%, var(--dark-mid) 45%, var(--dark-deep) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle geometric texture */
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(201,168,76,.07) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(204,20,23,.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M0 0h40v40H0zm40 40h40v40H40z'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Decorative gold lines */
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 56px 24px 60px;
+    }
+
+    .logo-wrap {
+      margin-bottom: 36px;
+    }
+
+    .logo-img {
+      width: 500px;
+      max-width: 90vw;
+      filter: drop-shadow(0 6px 20px rgba(0,0,0,.45));
+    }
+
+    /* Avatar with layered gold ring effect */
+    .avatar-wrap {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.25);
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+
+    .avatar-ring-2 {
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.1);
+      animation: ringPulse 3s ease-in-out infinite .75s;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.04); opacity: .6; }
+    }
+
+    .avatar {
+      width: 240px;
+      height: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 8%;
+      border: 3px solid var(--gold);
+      box-shadow:
+        0 0 0 8px rgba(201,168,76,.18),
+        0 12px 48px rgba(0,0,0,.45);
+      display: block;
+      position: relative;
+    }
+
+    .hero-name {
+      font-size: clamp(2.1rem, 6.5vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -.5px;
+      line-height: 1.15;
+    }
+
+    .hero-title {
+      font-size: 1.35rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: .2px;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: rgba(255,255,255,.55);
+      max-width: 340px;
+      line-height: 1.55;
+    }
+
+    /* Gold divider line */
+    .hero-divider {
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto;
+    }
+
+    .hero-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.85);
+      font-size: .95rem;
+      font-weight: 600;
+      padding: 7px 18px;
+      border-radius: 20px;
+      letter-spacing: .3px;
+      backdrop-filter: blur(6px);
+    }
+
+    .badge svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-license {
+      margin-top: 8px;
+      font-size: .88rem;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 30px;
+      border-radius: 40px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(204,20,23,.42);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      letter-spacing: .2px;
+    }
+
+    .hero-call-btn:hover {
+      background: var(--red-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(204,20,23,.55);
+    }
+
+    .hero-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 14px 24px;
+      border-radius: 40px;
+      border: 1.5px solid rgba(255,255,255,.25);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-share-btn:hover {
+      background: rgba(255,255,255,.18);
+      transform: translateY(-3px);
+    }
+
+    .hero-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,.09);
+      border: 1.5px solid rgba(255,255,255,.2);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: 40px;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: background var(--transition), transform var(--transition), border-color var(--transition);
+    }
+
+    .hero-wa-btn:hover {
+      background: rgba(255,255,255,.16);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* ─────────────────────────────────────────────
+       QUICK ACTIONS
+    ───────────────────────────────────────────── */
+    .quick-actions {
+      background: var(--white);
+      padding: 44px 20px;
+      border-bottom: 1px solid var(--light-mid);
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-line {
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .eyebrow-line.flip {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .eyebrow-text {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .qa-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      padding: 52px 10px 50px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: .93rem;
+      font-weight: 700;
+      color: var(--dark);
+      background: var(--white);
+      border: 1.5px solid #e6e0d8;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition), background var(--transition), color var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qa-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, var(--gold), var(--gold-light));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .qa-btn:hover::before { opacity: .06; }
+
+    .qa-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.1);
+      color: var(--dark);
+    }
+
+    .qa-btn-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+      position: relative;
+    }
+
+    .qa-btn:hover .qa-btn-icon {
+      background: rgba(201,168,76,.12);
+    }
+
+    .qa-btn svg {
+      width: 26px;
+      height: 26px;
+      color: var(--dark);
+      transition: color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .qa-btn:hover svg { color: var(--red); }
+
+    .qa-btn span {
+      position: relative;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTIONS SHARED
+    ───────────────────────────────────────────── */
+    section {
+      padding: 64px 24px;
+    }
+
+    .section-bg-light { background: var(--light); }
+    .section-bg-white { background: var(--white); }
+
+    .section-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(204,20,23,.08);
+      border: 1px solid rgba(204,20,23,.18);
+      color: var(--red);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 4vw, 2.15rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.25;
+      color: var(--dark);
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    p { color: var(--gray); margin-bottom: 14px; font-size: 1rem; line-height: 1.7; }
+
+    /* ─────────────────────────────────────────────
+       ABOUT / STATS
+    ───────────────────────────────────────────── */
+    .about-body {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    #about .section-inner { padding-inline-end: 4px; }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 20px 20px 24px;
+      border-inline-start: 3px solid var(--red);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .stat:hover { transform: translateX(-3px); box-shadow: var(--shadow); }
+
+    .stat-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1;
+      min-width: 64px;
+      flex-shrink: 0;
+    }
+
+    .stat-label {
+      font-size: .85rem;
+      color: var(--gray);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* ─────────────────────────────────────────────
+       SERVICES
+    ───────────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 20px 24px;
+      text-align: center;
+      border: 1.5px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: rgba(201,168,76,.3);
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .svc-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--light), var(--light-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      transition: background var(--transition);
+    }
+
+    .service-card:hover .svc-icon-wrap {
+      background: linear-gradient(135deg, rgba(204,20,23,.08), rgba(201,168,76,.1));
+    }
+
+    .svc-icon-wrap svg {
+      width: 26px;
+      height: 26px;
+      color: var(--dark);
+      transition: color var(--transition);
+    }
+
+    .service-card:hover .svc-icon-wrap svg { color: var(--red); }
+
+    .service-card h3 {
+      font-size: .97rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--dark);
+    }
+
+    .service-card p {
+      font-size: .83rem;
+      margin: 0;
+      color: var(--gray-light);
+      line-height: 1.55;
+    }
+
+    /* ─────────────────────────────────────────────
+       CTA BANNER
+    ───────────────────────────────────────────── */
+    .cta-banner {
+      background: url('property-bg.jpg') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 72px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        145deg,
+        rgba(26,26,46,.88) 0%,
+        rgba(15,52,96,.82) 50%,
+        rgba(26,26,46,.88) 100%
+      );
+      pointer-events: none;
+    }
+
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(201,168,76,.15);
+      border: 1px solid rgba(201,168,76,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .cta-icon svg { width: 30px; height: 30px; color: var(--gold); }
+
+    .cta-banner h2 {
+      color: var(--white);
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: rgba(255,255,255,.65);
+      margin-bottom: 36px;
+      max-width: 420px;
+      margin-inline: auto;
+    }
+
+    .cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--white);
+      color: var(--dark);
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: .95rem;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+
+    .cta-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+
+    .cta-link svg { width: 18px; height: 18px; color: var(--red); flex-shrink: 0; }
+
+    .cta-link.alt {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .cta-link.alt svg { color: var(--dark); }
+
+    /* ─────────────────────────────────────────────
+       CONTACT SECTION
+    ───────────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      text-decoration: none;
+      color: var(--dark);
+      border: 1.5px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background var(--transition);
+    }
+
+    .contact-item:hover .contact-icon-wrap { background: rgba(204,20,23,.07); }
+
+    .contact-icon-wrap svg { width: 20px; height: 20px; color: var(--red); }
+
+    .contact-info strong {
+      display: block;
+      font-size: .75rem;
+      color: var(--gray-light);
+      font-weight: 600;
+      margin-bottom: 2px;
+      letter-spacing: .3px;
+    }
+
+    .contact-info span {
+      font-size: .93rem;
+      font-weight: 700;
+      color: var(--dark);
+      direction: ltr;
+      unicode-bidi: plaintext;
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.45);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: .85rem;
+      border-top: 1px solid rgba(201,168,76,.15);
+    }
+
+    .footer-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-title {
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+      font-size: .88rem;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 14px auto;
+    }
+
+    .footer-copy {
+      font-size: .74rem;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .4px;
+    }
+
+    /* ─────────────────────────────────────────────
+       SCROLL ANIMATIONS
+    ───────────────────────────────────────────── */
+    .anim {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s cubic-bezier(.4,0,.2,1), transform .55s cubic-bezier(.4,0,.2,1);
+    }
+
+    .anim.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .anim-delay-1 { transition-delay: .08s; }
+    .anim-delay-2 { transition-delay: .16s; }
+    .anim-delay-3 { transition-delay: .24s; }
+    .anim-delay-4 { transition-delay: .32s; }
+    .anim-delay-5 { transition-delay: .40s; }
+    .anim-delay-6 { transition-delay: .48s; }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE — TABLET
+    ───────────────────────────────────────────── */
+    @media (max-width: 780px) {
+      .about-body {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats { grid-template-columns: 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─────────────────────────────────────────────
+       RESPONSIVE — MOBILE
+    ───────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      section { padding: 48px 16px; }
+
+      .hero-inner { padding: 44px 16px 52px; }
+
+      .avatar { width: 160px; height: 200px; }
+
+      .qa-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        max-width: 100%;
+      }
+
+      .qa-btn { padding: 18px 10px 16px; font-size: .8rem; }
+
+      .services-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+      .hero-cta-row { flex-direction: column; align-items: center; }
+      .hero-call-btn, .hero-wa-btn { width: 100%; max-width: 300px; justify-content: center; }
+
+      .cta-link { width: 100%; max-width: 300px; justify-content: center; }
+      .cta-links { flex-direction: column; align-items: center; }
+
+      .stat { padding: 16px 16px 16px 20px; }
+      .stat-num { font-size: 1.4rem; min-width: 52px; }
+
+      .sticky-name { font-size: .85rem; }
+    }
+
+    @media (max-width: 360px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .qa-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* ─── NAV MODAL ─── */
+    .nav-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 1000;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-modal-overlay.open { display: flex; }
+
+    .nav-modal {
+      background: var(--white);
+      border-radius: 20px 20px 0 0;
+      padding: 28px 24px 36px;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: slideUp .25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+
+    .nav-modal-title {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .nav-modal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+
+    .nav-modal-btn:active { opacity: .75; }
+
+    .waze-btn { background: #33ccff; color: #1a1a2e; }
+    .maps-btn { background: #4285f4; color: white; }
+
+    .nav-modal-close {
+      background: none;
+      border: none;
+      color: var(--gray);
+      font-size: .95rem;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     STICKY BAR
+════════════════════════════════════════════ -->
+<div class="sticky-bar" id="stickyBar" role="banner" aria-label="ניווט מהיר">
+  <div class="sticky-name">משה שניאור <span>| רימקס טאבו</span></div>
+  <a class="sticky-call" href="tel:0528110611" aria-label="התקשרו למשה שניאור">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 12.6a19.79 19.79 0 01-3.07-8.68A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    התקשרו
+  </a>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<header id="hero">
+  <div class="hero-inner">
+
+    <div class="logo-wrap">
+      <img class="logo-img" src="remax-logo.png" alt="RE/MAX טאבו נכסים לוגו" />
+    </div>
+
+    <div class="avatar-wrap">
+      <div class="avatar-ring-2"></div>
+      <div class="avatar-ring"></div>
+      <img class="avatar" src="re_agent_gXN7KavTGEj_1595235363424.webp" alt="משה שניאור – יועץ נדל&quot;ן בכיר" />
+    </div>
+
+    <h1 class="hero-name">משה שניאור</h1>
+    <p class="hero-title">זכיין משרד תיווך | רימקס טאבו נכסים</p>
+    <p class="hero-sub">מקצועיות, אמינות וניסיון עשיר בשוק הנדל"ן</p>
+
+    <div class="hero-divider" aria-hidden="true"></div>
+
+    <div class="hero-credentials">
+      <span class="badge">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        זכיין ויועץ נדל"ן בכיר
+      </span>
+      <span class="badge">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        מוסמך למשפטים
+      </span>
+      <span class="badge">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        מגשר ובורר
+      </span>
+    </div>
+
+    <p class="hero-license">רשיון מתווך מס׳ 3181402</p>
+
+    <div class="hero-cta-row">
+      <a class="hero-call-btn" href="tel:0528110611" aria-label="התקשרו למשה שניאור 052-811-0611">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 12.6a19.79 19.79 0 01-3.07-8.68A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        התקשרו עכשיו · 052-811-0611
+      </a>
+      <button class="hero-share-btn" id="shareBtn" aria-label="שתפו את הדף">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        שתפו
+      </button>
+    </div>
+
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     QUICK ACTIONS
+════════════════════════════════════════════ -->
+<div class="quick-actions">
+  <div class="section-eyebrow">
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-text">צרו קשר</span>
+    <div class="eyebrow-line flip"></div>
+  </div>
+  <div class="qa-grid">
+
+    <a class="qa-btn anim anim-delay-1" href="https://api.whatsapp.com/send?phone=972528110611" target="_blank" rel="noopener" aria-label="שלחו הודעת WhatsApp">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </div>
+      <span>WhatsApp</span>
+    </a>
+
+    <a class="qa-btn anim anim-delay-2" href="https://wa.me/c/972528110611" target="_blank" rel="noopener" aria-label="קטלוג נכסים ב-WhatsApp">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <span>קטלוג נכסים</span>
+    </a>
+
+    <a class="qa-btn anim anim-delay-3" href="mailto:sneor11@walla.com" aria-label="שלחו מייל">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <span>שלחו מייל</span>
+    </a>
+
+    <a class="qa-btn anim anim-delay-4" href="https://www.facebook.com/profile.php?id=100001158943825" target="_blank" rel="noopener" aria-label="פייסבוק">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </div>
+      <span>Facebook</span>
+    </a>
+
+    <a class="qa-btn anim anim-delay-1" href="https://www.instagram.com/moshe_shneor11?igsh=MXZ5d3k4MDN4cWRzbQ==" target="_blank" rel="noopener" aria-label="אינסטגרם">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </div>
+      <span>Instagram</span>
+    </a>
+
+    <a class="qa-btn anim anim-delay-2" id="navBtn" href="waze://?ll=31.8221158,35.2384095&navigate=yes" aria-label="נווטו אלינו">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <span>נווטו אלינו</span>
+    </a>
+
+    <a class="qa-btn anim anim-delay-3" href="sms:0528110611" aria-label="שלחו SMS">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <span>שלחו SMS</span>
+    </a>
+
+    <a class="qa-btn anim anim-delay-4" href="shneor.vcf" download aria-label="הוסיפו לאנשי הקשר">
+      <div class="qa-btn-icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <span>הוסיפו לאנשי הקשר</span>
+    </a>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section class="section-bg-light" id="about">
+  <div class="section-inner">
+    <div class="section-header anim">
+      <div class="section-tag">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        אודות
+      </div>
+      <h2>למה לבחור במשה שניאור?</h2>
+    </div>
+
+    <div class="about-body">
+      <div class="about-text anim anim-delay-1">
+        <p>
+          משה שניאור, זכיין 'רי/מקס טאבו נכסים' ויועץ נדל"ן בכיר, מביא עמו ניסיון רב שנים ומומחיות עמוקה בשוק הנדל"ן המקומי. כחלק מרשת RE/MAX הבינלאומית, המשרד מעניק ללקוחותיו עוצמה של מותג גלובלי לצד ליווי אישי וצמוד לאורך כל שלבי העסקה.
+        </p>
+        <p>
+          המשרד מתמחה בשיווק, ניהול ותיווך נדל"ן, תוך התמקדות בצרכיו הייחודיים של כל לקוח. בזכות קשרי עבודה הדוקים עם מיטב עורכי הדין בתחום, צוות המשרד מבטיח מעטפת מקצועית ומשפטית מלאה, השואפת לביצוע העסקה המשתלמת ביותר בביטחון מלא ובזמן הקצר ביותר.
+        </p>
+      </div>
+
+      <div class="stats anim anim-delay-2">
+        <div class="stat">
+          <div class="stat-num">RE/MAX</div>
+          <div class="stat-label">רשת הנדל"ן הגדולה בעולם</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">מחויבות מלאה לכל לקוח</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">24/6</div>
+          <div class="stat-label">זמינות ומענה מהיר</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════ -->
+<section class="section-bg-white">
+  <div class="section-inner">
+    <div class="section-header anim">
+      <div class="section-tag">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        שירותים
+      </div>
+      <h2>מה אנחנו מציעים</h2>
+      <p class="section-lead">מגוון שלם של שירותי נדל"ן מקצועיים תחת קורת גג אחת</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card anim anim-delay-1">
+        <div class="svc-icon-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>מכירת נכסים</h3>
+        <p>שיווק מקצועי וחשיפה מרבית לנכס שלכם בשוק המקומי והבינלאומי</p>
+      </div>
+
+      <div class="service-card anim anim-delay-2">
+        <div class="svc-icon-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10H3"/><path d="M21 6H3"/><path d="M21 14H3"/><path d="M21 18H3"/><circle cx="9" cy="10" r="2"/><path d="M4 20v-7a1 1 0 011-1h4a1 1 0 011 1v7"/></svg>
+        </div>
+        <h3>רכישת נכסים</h3>
+        <p>ליווי מלא בחיפוש ורכישת הנכס המושלם עבורכם</p>
+      </div>
+
+      <div class="service-card anim anim-delay-3">
+        <div class="svc-icon-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>הערכת מחיר</h3>
+        <p>הערכת שווי מדויקת ומקצועית לנכסכם ללא עלות</p>
+      </div>
+
+      <div class="service-card anim anim-delay-4">
+        <div class="svc-icon-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>ייעוץ נדל"ן</h3>
+        <p>ייעוץ מקצועי מבוסס ניסיון ומומחיות משפטית</p>
+      </div>
+
+      <div class="service-card anim anim-delay-5">
+        <div class="svc-icon-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        </div>
+        <h3>נדל"ן מסחרי</h3>
+        <p>משרדים, חנויות ונכסים מסחריים למכירה ולהשכרה</p>
+      </div>
+
+      <div class="service-card anim anim-delay-6">
+        <div class="svc-icon-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>ליווי עסקאות</h3>
+        <p>ניהול משא ומתן וסגירת עסקאות מוצלחות מהצעה עד חתימה</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CTA BANNER — PROPERTY CATALOG
+════════════════════════════════════════════ -->
+<div class="cta-banner">
+  <div class="cta-inner anim">
+    <div class="cta-icon">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <h2>נכסים זמינים – קטלוג עדכני</h2>
+    <p>צפו בקטלוג הנכסים המעודכן שלנו ב-WhatsApp ומצאו את הנכס שחיפשתם</p>
+    <div class="cta-links">
+      <a class="cta-link" href="https://wa.me/c/972528110611" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        לקטלוג הנכסים ב-WhatsApp
+      </a>
+      <a class="cta-link alt" href="https://api.whatsapp.com/send?phone=972528110611" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        שאלו אותנו ישירות
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <p class="footer-name">משה שניאור</p>
+  <p class="footer-title">זכיין ומנהל משרד תיווך | רימקס טאבו נכסים</p>
+  <div class="footer-divider" aria-hidden="true"></div>
+  <p style="color:rgba(255,255,255,.55); font-size:.88rem; margin-bottom:6px;">
+    📍 שדרות משה דיין 154
+  </p>
+  <a href="tel:0528110611" style="display:inline-block;color:var(--gold);font-size:1.1rem;font-weight:700;text-decoration:none;margin-bottom:10px;letter-spacing:.5px;">052-811-0611</a>
+  <p style="color:rgba(255,255,255,.6); font-size:.82rem; margin-bottom:6px;">
+    רשת <strong style="color:var(--gold);">RE/MAX</strong> הבינלאומית · רשיון מס׳ 3181402
+  </p>
+  <p class="footer-copy">© 2026 כל הזכויות שמורות</p>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     NAV MODAL
+════════════════════════════════════════════ -->
+<div id="navModal" class="nav-modal-overlay" role="dialog" aria-modal="true" aria-label="בחרו אפליקציית ניווט">
+  <div class="nav-modal">
+    <p class="nav-modal-title">בחרו אפליקציית ניווט</p>
+    <a class="nav-modal-btn waze-btn" href="waze://?ll=31.8221158,35.2384095&navigate=yes">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Waze
+    </a>
+    <a class="nav-modal-btn maps-btn" href="https://www.google.com/maps/dir/?api=1&destination=31.8221158,35.2384095" target="_blank" rel="noopener">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor" stroke="none"/></svg>
+      Google Maps
+    </a>
+    <button id="navClose" class="nav-modal-close">ביטול</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+  /* ── Sticky bar ── */
+  const stickyBar = document.getElementById('stickyBar');
+  const heroEl    = document.getElementById('hero');
+
+  const stickyObserver = new IntersectionObserver(
+    ([entry]) => {
+      stickyBar.classList.toggle('visible', !entry.isIntersecting);
+    },
+    { threshold: 0, rootMargin: '-60px 0px 0px 0px' }
+  );
+  stickyObserver.observe(heroEl);
+
+  /* ── Scroll animations ── */
+  const animEls = document.querySelectorAll('.anim');
+
+  const animObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          animObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  animEls.forEach(el => animObserver.observe(el));
+
+  /* ── Navigation modal ── */
+  const navBtn = document.getElementById('navBtn');
+  const navModal = document.getElementById('navModal');
+  const navClose = document.getElementById('navClose');
+
+  if (navBtn && navModal) {
+    navBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      navModal.classList.add('open');
+    });
+    navClose.addEventListener('click', () => navModal.classList.remove('open'));
+    navModal.addEventListener('click', function(e) {
+      if (e.target === navModal) navModal.classList.remove('open');
+    });
+  }
+
+  /* ── Web Share API ── */
+  const shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) {
+    if (navigator.share) {
+      shareBtn.addEventListener('click', () => {
+        navigator.share({
+          title: 'משה שניאור | רימקס טאבו נכסים',
+          text:  'זכיין ויועץ נדל"ן בכיר | 052-811-0611',
+          url:   window.location.href
+        }).catch(() => {});
+      });
+    } else {
+      // דפדפן לא תומך — העתק קישור
+      shareBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          shareBtn.textContent = '✓ הקישור הועתק';
+          setTimeout(() => { shareBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> שתפו'; }, 2000);
+        });
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
